@@ -140,11 +140,4 @@
     if (e.key === 'ArrowLeft') render(cur - 1);
   });
 
-  /* ---------- Contact form → mailto ---------- */
-  $('#form').addEventListener('submit', e => {
-    e.preventDefault(); const f = new FormData(e.target);
-    const sub = encodeURIComponent(`Hola Dora, soy ${f.get('name')}`);
-    const msg = encodeURIComponent(`${f.get('msg')}\n\n— ${f.get('name')} (${f.get('email')})`);
-    location.href = `mailto:doraschafer2020@gmail.com?subject=${sub}&body=${msg}`;
-  });
 })();
