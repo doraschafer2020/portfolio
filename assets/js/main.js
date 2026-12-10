@@ -11,7 +11,7 @@
   /* ---------- Work grid ---------- */
   const grid = $('#grid');
   grid.innerHTML = P.map((p, i) => `
-    <button class="card-p ${p.span === 2 ? 'span2' : ''} ${p.videos ? 'play' : ''}" data-i="${i}" data-g="${p.group}" aria-label="Abrir proyecto ${p.title}">
+    <button class="card-p ${p.span === 2 ? 'span2' : ''} ${p.videos || p.clips ? 'play' : ''}" data-i="${i}" data-g="${(p.groups || [p.group]).join(' ')}" aria-label="Abrir proyecto ${p.title}">
       <div class="im"><img src="${p.cover}" alt="" loading="lazy" style="object-position:${p.pos}"></div>
       <span class="num glass">${String(i + 1).padStart(2, '0')}</span>
       <span class="go">${ARROW}</span>
@@ -30,7 +30,7 @@
     grid.classList.toggle('flat', f !== 'all');
     let n = 0;
     cards.forEach(c => {
-      const show = f === 'all' || c.dataset.g === f;
+      const show = f === 'all' || c.dataset.g.split(' ').includes(f);
       c.classList.toggle('gone', !show);
       if (show) { c.classList.remove('in'); c.dataset.stag = n++; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => c.classList.add('in'), n * 70))); }
     });
@@ -101,16 +101,24 @@
   function render(i) {
     cur = (i + P.length) % P.length; const p = P[cur];
     $('.v-count', V).textContent = `${String(cur + 1).padStart(2, '0')} / ${String(P.length).padStart(2, '0')}`;
-    $('.v-cat', V).textContent = GROUPS[p.group];
+    $('.v-cat', V).textContent = (p.groups || [p.group]).map(g => GROUPS[g]).join(' · ');
     $('#v-title').textContent = p.title;
     $('.v-desc', V).textContent = p.desc;
     $('.v-client', V).textContent = p.client; $('.v-year', V).textContent = p.year;
     $('.v-tags', V).innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
     const url = 'https://doraschafer.myportfolio.com/' + p.slug;
     $('.v-actions', V).innerHTML = (p.link ? `<a class="btn btn-lime btn-sm" target="_blank" rel="noopener" href="${p.link[1]}"><span>${p.link[0]}</span><b class="ico">${ARROW}</b></a>` : '') +
-      `<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${url}"><span>Ver caso completo</span></a>`;
+      (p.slug ? `<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${url}"><span>Ver caso completo</span></a>` : '');
     body.scrollTop = 0; vio.disconnect();
-    if (p.gallery) {
+    if (p.clips) {
+      body.innerHTML = `<h4 class="v-label">Videos</h4>
+        <div class="v-clips">${p.clips.map(([src, poster, name]) => `<video controls playsinline preload="none" poster="${poster}" src="${src}" aria-label="${p.title}, ${name}"></video>`).join('')}</div>
+        <h4 class="v-label">Gráficas</h4>
+        <div class="v-shots">${p.gallery.map(([s, w, h]) => `<figure class="v-fig"><img src="${s}" width="${w}" height="${h}" loading="lazy" alt="${p.title}"></figure>`).join('')}</div>`;
+      const vids = $$('video', body);
+      vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => o !== v && o.pause())));
+      $$('.v-fig', body).forEach(f => vio.observe(f));
+    } else if (p.gallery) {
       body.innerHTML = p.gallery.map(([s, w, h]) => `<figure class="v-fig ${p.id === 'logos' ? 'logo' : ''}"><img src="${s}" width="${w}" height="${h}" loading="lazy" alt="${p.title}"></figure>`).join('');
       $$('.v-fig', body).forEach(f => vio.observe(f));
     } else if (p.videos) {
@@ -125,6 +133,7 @@
     setTimeout(() => $('.v-close', V).focus(), 300);
   }
   function close() {
+    $$('video', body).forEach(v => v.pause());
     V.classList.remove('open'); document.documentElement.style.overflow = '';
     setTimeout(() => { if (!V.classList.contains('open')) { V.hidden = true; body.innerHTML = ''; } }, 550); lastFocus && lastFocus.focus && lastFocus.focus();
   }
@@ -134,7 +143,7 @@
   $('.v-prev', V).addEventListener('click', () => render(cur - 1));
   $('.v-next', V).addEventListener('click', () => render(cur + 1));
   addEventListener('keydown', e => {
-    if (!V.classList.contains('open')) return;
+    if (!V.classList.contains('open') || (e.target.tagName === 'VIDEO' && e.key !== 'Escape')) return;
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowRight') render(cur + 1);
     if (e.key === 'ArrowLeft') render(cur - 1);

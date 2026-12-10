@@ -1,5 +1,76 @@
 window.PROJECTS=[
  {
+  "id": "giles",
+  "group": "video",
+  "groups": [
+   "video",
+   "marketing",
+   "design"
+  ],
+  "title": "Vancouver × Marcos Giles",
+  "year": "2026",
+  "tags": [
+   "Producción",
+   "Dirección de video",
+   "Marketing",
+   "Gráficas"
+  ],
+  "client": "Vancouver",
+  "cover": "assets/img/giles/5.webp",
+  "pos": "50% 68%",
+  "span": 2,
+  "desc": "Colaboración de Vancouver con el influencer Marcos Giles. Fui productora y directora de video: lideré el equipo de marketing y coordiné a los modelos y a Marcos durante la producción, de la que salieron tres videos verticales y las gráficas de campaña.",
+  "clips": [
+   [
+    "assets/video/giles-1.mp4",
+    "assets/img/giles/poster-1.webp",
+    "Parte 1"
+   ],
+   [
+    "assets/video/giles-2.mp4",
+    "assets/img/giles/poster-2.webp",
+    "Parte 2"
+   ],
+   [
+    "assets/video/giles-3.mp4",
+    "assets/img/giles/poster-3.webp",
+    "Parte 3"
+   ]
+  ],
+  "gallery": [
+   [
+    "assets/img/giles/1.webp",
+    932,
+    1658
+   ],
+   [
+    "assets/img/giles/2.webp",
+    910,
+    1616
+   ],
+   [
+    "assets/img/giles/3.webp",
+    1125,
+    2000
+   ],
+   [
+    "assets/img/giles/4.webp",
+    1086,
+    1448
+   ],
+   [
+    "assets/img/giles/5.webp",
+    1086,
+    1448
+   ],
+   [
+    "assets/img/giles/6.webp",
+    1200,
+    1600
+   ]
+  ]
+ },
+ {
   "id": "branding",
   "group": "design",
   "title": "Branding & Identidad Visual",
