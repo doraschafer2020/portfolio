@@ -71,6 +71,89 @@ window.PROJECTS=[
   ]
  },
  {
+  "id": "montoncito",
+  "group": "web",
+  "groups": [
+   "web",
+   "design",
+   "marketing"
+  ],
+  "title": "Montoncito Arg: la tienda que ceba ventas",
+  "year": "2026",
+  "tags": [
+   "Tienda online",
+   "Carrito",
+   "Mercado Pago"
+  ],
+  "client": "Montoncito Arg (marca propia)",
+  "cover": "assets/img/web/montoncito-1.webp",
+  "pos": "50% 50%",
+  "span": 1,
+  "desc": "De antojo a compra en pocos clics. Creé la tienda online de mi propia marca de mates con todo para vender: catálogo, carrito, pago con Mercado Pago o transferencia con 10% off, cálculo de envío y barra de envío gratis que invita a sumar uno más. Una web con tanta personalidad como la ronda.",
+  "link": [
+   "Visitar la tienda",
+   "https://montoncitoarg.com.ar/"
+  ],
+  "gallery": [
+   [
+    "assets/img/web/montoncito-1.webp",
+    800,
+    500
+   ],
+   [
+    "assets/img/web/montoncito-2.webp",
+    800,
+    500
+   ],
+   [
+    "assets/img/web/montoncito-3.webp",
+    800,
+    500
+   ]
+  ]
+ },
+ {
+  "id": "judo",
+  "group": "web",
+  "groups": [
+   "web",
+   "marketing"
+  ],
+  "title": "Judo Agency: la web que vende la agencia",
+  "year": "2026",
+  "tags": [
+   "Página web",
+   "Planes online",
+   "Leads a WhatsApp"
+  ],
+  "client": "Judo Agency (mi agencia)",
+  "cover": "assets/img/web/judo-1.webp",
+  "pos": "50% 30%",
+  "span": 2,
+  "desc": "Contenido que se mueve, pauta que vende. La web de mi agencia trabaja como vendedora 24/7: muestra los trabajos, deja elegir o armar un plan y convierte cada visita en una consulta lista para cerrar por WhatsApp o Instagram.",
+  "link": [
+   "Visitar la web",
+   "https://www.judoagency.com.ar/"
+  ],
+  "gallery": [
+   [
+    "assets/img/web/judo-1.webp",
+    800,
+    500
+   ],
+   [
+    "assets/img/web/judo-2.webp",
+    800,
+    500
+   ],
+   [
+    "assets/img/web/judo-3.webp",
+    800,
+    500
+   ]
+  ]
+ },
+ {
   "id": "branding",
   "group": "design",
   "title": "Branding & Identidad Visual",

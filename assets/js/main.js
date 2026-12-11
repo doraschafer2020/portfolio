@@ -4,7 +4,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   const P = window.PROJECTS || [];
-  const GROUPS = { design: 'Diseño & Branding', marketing: 'Marketing & Contenido', video: 'Video & Producción' };
+  const GROUPS = { design: 'Diseño & Branding', marketing: 'Marketing & Contenido', video: 'Video & Producción', web: 'Web & E-commerce' };
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   $('#yr').textContent = new Date().getFullYear();
 
